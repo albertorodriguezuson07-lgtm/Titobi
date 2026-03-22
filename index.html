@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TITO CONCEPT — The Art Studio | Barbería en Murcia</title>
+<meta name="description" content="Estilo, precisión y flow en cada corte. Barbería premium en Murcia. Reserva tu cita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0A0A0A;
+  --black-light: #111111;
+  --black-card: #161616;
+  --gold: #C9A84C;
+  --gold-light: #E0C872;
+  --gold-dark: #A8882E;
+  --white: #F5F0E8;
+  --gray: #999;
+  --gray-dark: #555;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-accent: 'Bebas Neue', sans-serif;
+}
+
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--gold) var(--black); }
+body {
+  font-family: var(--font-body); background: var(--black); color: var(--white);
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ===== CUSTOM SCISSORS CURSOR ===== */
+@media (hover: hover) {
+  * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%23111' stroke='%23C9A84C' stroke-width='0.5'%3E%3Cellipse cx='7' cy='5.5' rx='3.8' ry='4.2' fill='none' stroke='%23222' stroke-width='1.2'/%3E%3Cellipse cx='7' cy='16.5' rx='3.8' ry='4.2' fill='none' stroke='%23222' stroke-width='1.2'/%3E%3Cpath d='M10 7 L22 13 L10 13 Z' fill='%23181818' stroke='%23333' stroke-width='0.8' stroke-linejoin='round'/%3E%3Cpath d='M10 15 L22 13 L10 13 Z' fill='%23181818' stroke='%23333' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='5.5' r='1.2' fill='%23C9A84C' opacity='0.6'/%3E%3Ccircle cx='7' cy='16.5' r='1.2' fill='%23C9A84C' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E") 14 14, auto; }
+  a, button, .hamburger, .accordion-head, .gscroll-item { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg%3E%3Cellipse cx='7' cy='5.5' rx='3.8' ry='4.2' fill='none' stroke='%23C9A84C' stroke-width='1.2'/%3E%3Cellipse cx='7' cy='16.5' rx='3.8' ry='4.2' fill='none' stroke='%23C9A84C' stroke-width='1.2'/%3E%3Cpath d='M10 7 L22 13 L10 13 Z' fill='%23C9A84C' opacity='0.3' stroke='%23C9A84C' stroke-width='0.8' stroke-linejoin='round'/%3E%3Cpath d='M10 15 L22 13 L10 13 Z' fill='%23C9A84C' opacity='0.3' stroke='%23C9A84C' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='5.5' r='1.2' fill='%23C9A84C'/%3E%3Ccircle cx='7' cy='16.5' r='1.2' fill='%23C9A84C'/%3E%3C/g%3E%3C/svg%3E") 14 14, pointer; }
+}
+
+/* ===== CURSOR GLOW ===== */
+.cursor-glow {
+  position: fixed; width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.22) 0%, rgba(201,168,76,0.08) 35%, transparent 70%);
+  pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+  mix-blend-mode: screen; display: none;
+}
+@media (hover: hover) { .cursor-glow { display: block; } }
+
+/* ===== LOADER ===== */
+.loader {
+  position: fixed; inset: 0; z-index: 10000; background: var(--black);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-monogram {
+  font-family: var(--font-display); font-size: 5rem; font-weight: 300;
+  color: var(--gold); opacity: 0; animation: loaderFade 1s ease 0.2s forwards;
+  letter-spacing: 0.15em;
+}
+.loader-text {
+  font-family: var(--font-body); font-size: 0.6rem; letter-spacing: 0.5em;
+  text-transform: uppercase; color: var(--gray); margin-top: 16px;
+  opacity: 0; animation: loaderFade 0.8s ease 0.6s forwards;
+}
+.loader-bar {
+  width: 120px; height: 1px; background: rgba(201,168,76,0.15); margin-top: 32px;
+  position: relative; overflow: hidden; opacity: 0; animation: loaderFade 0.5s ease 0.4s forwards;
+}
+.loader-bar::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--gold); animation: loaderProgress 1.8s ease 0.5s forwards; transform-origin: left;
+}
+@keyframes loaderFade { to { opacity: 1; } }
+@keyframes loaderProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  padding: 24px 48px; display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.95); backdrop-filter: blur(16px);
+  padding: 16px 48px; border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 300;
+  letter-spacing: 0.3em; color: var(--gold); text-decoration: none; transition: opacity 0.3s;
+}
+.nav-logo:hover { opacity: 0.8; }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  font-size: 0.68rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(245,240,232,0.7); text-decoration: none; position: relative; transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+  background: var(--gold); transition: width 0.4s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--black); background: var(--gold); padding: 12px 28px; text-decoration: none;
+  transition: all 0.35s; border: 1px solid var(--gold);
+}
+.nav-cta:hover { background: transparent; color: var(--gold); }
+
+.hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1001; padding: 8px; }
+.hamburger span {
+  width: 26px; height: 1.5px; background: var(--gold); transition: all 0.4s ease; transform-origin: center;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 999; background: var(--black);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  opacity: 0; visibility: hidden; transition: all 0.5s ease;
+}
+.mobile-menu.active { opacity: 1; visibility: visible; }
+.mobile-menu a {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 300;
+  letter-spacing: 0.12em; color: var(--white); text-decoration: none;
+  opacity: 0; transform: translateY(20px); transition: all 0.5s ease, color 0.3s;
+}
+.mobile-menu.active a { opacity: 1; transform: translateY(0); }
+.mobile-menu a:nth-child(1) { transition-delay: 0.08s; }
+.mobile-menu a:nth-child(2) { transition-delay: 0.14s; }
+.mobile-menu a:nth-child(3) { transition-delay: 0.20s; }
+.mobile-menu a:nth-child(4) { transition-delay: 0.26s; }
+.mobile-menu a:nth-child(5) { transition-delay: 0.32s; }
+.mobile-menu a:nth-child(6) { transition-delay: 0.38s; }
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; height: 100vh; min-height: 650px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 75%, rgba(201,168,76,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 25%, rgba(201,168,76,0.04) 0%, transparent 55%),
+    var(--black);
+}
+.hero-grain {
+  position: absolute; inset: 0; opacity: 0.025; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px;
+}
+.hero-vlines { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-vlines span {
+  position: absolute; width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(201,168,76,0.05) 50%, transparent 100%);
+  animation: vlinePulse 6s ease-in-out infinite;
+}
+.hero-vlines span:nth-child(1) { left: 8%; animation-delay: 0s; }
+.hero-vlines span:nth-child(2) { left: 25%; animation-delay: 1.5s; }
+.hero-vlines span:nth-child(3) { left: 50%; animation-delay: 3s; }
+.hero-vlines span:nth-child(4) { left: 75%; animation-delay: 0.8s; }
+.hero-vlines span:nth-child(5) { left: 92%; animation-delay: 2.2s; }
+@keyframes vlinePulse { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: 0.6rem; font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 48px;
+  opacity: 0; animation: fadeIn 0.8s ease 1.9s forwards;
+}
+.hero-badge::before, .hero-badge::after { content: ''; width: 40px; height: 1px; background: var(--gold-dark); }
+.hero-tc {
+  font-family: var(--font-display); font-size: clamp(6rem, 14vw, 12rem);
+  font-weight: 300; letter-spacing: 0.08em; color: var(--gold); line-height: 0.85;
+  margin-bottom: 12px; opacity: 0; animation: slideUp 1.2s ease 2.1s forwards;
+  text-shadow: 0 0 100px rgba(201,168,76,0.12);
+}
+.hero-name {
+  font-family: var(--font-accent); font-size: clamp(0.9rem, 2.2vw, 1.4rem);
+  letter-spacing: 0.65em; color: var(--white); margin-bottom: 20px;
+  opacity: 0; animation: fadeIn 0.8s ease 2.4s forwards;
+}
+.hero-slogan {
+  font-family: var(--font-display); font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  font-weight: 300; font-style: italic; color: var(--gray);
+  margin-bottom: 52px; opacity: 0; animation: fadeIn 0.8s ease 2.6s forwards;
+}
+.hero-ctas {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: slideUp 0.9s ease 2.8s forwards;
+}
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--black); background: var(--gold); padding: 16px 38px;
+  text-decoration: none; position: relative; overflow: hidden; transition: all 0.4s;
+  border: 1px solid var(--gold);
+}
+.btn-gold::before {
+  content: ''; position: absolute; inset: 0; background: var(--gold-light);
+  transform: translateX(-102%); transition: transform 0.45s ease;
+}
+.btn-gold:hover::before { transform: translateX(0); }
+.btn-gold span { position: relative; z-index: 1; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.68rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(201,168,76,0.25); padding: 16px 38px;
+  text-decoration: none; transition: all 0.4s;
+}
+.btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0; animation: fadeIn 0.8s ease 3.2s forwards;
+}
+.hero-scroll span { font-size: 0.55rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gray-dark); }
+.scroll-bar {
+  width: 1px; height: 36px; background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollBreath 2.5s ease-in-out infinite;
+}
+@keyframes scrollBreath { 0%,100% { opacity: 0.3; transform: scaleY(0.7); } 50% { opacity: 1; transform: scaleY(1); } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== MARQUEE ===== */
+.marquee-wrap {
+  overflow: hidden; padding: 36px 0;
+  border-top: 1px solid rgba(201,168,76,0.06);
+  border-bottom: 1px solid rgba(201,168,76,0.06);
+}
+.marquee {
+  display: flex; gap: 48px; animation: mqScroll 22s linear infinite;
+  white-space: nowrap; width: max-content;
+}
+.marquee span {
+  font-family: var(--font-accent); font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  letter-spacing: 0.08em; color: rgba(201,168,76,0.1);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.marquee span:hover {
+  color: var(--gold) !important;
+  text-shadow: 0 0 20px rgba(201,168,76,0.4), 0 0 40px rgba(201,168,76,0.15);
+}
+.marquee span.dot { color: rgba(201,168,76,0.2); }
+.marquee span.dot:hover { color: var(--gold-light) !important; text-shadow: 0 0 15px rgba(201,168,76,0.5); }
+@keyframes mqScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== SHARED ===== */
+section { padding: 120px 48px; position: relative; }
+.section-label {
+  font-size: 0.62rem; font-weight: 400; letter-spacing: 0.45em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 300; color: var(--white); line-height: 1.12; margin-bottom: 20px;
+}
+.section-line { width: 48px; height: 1px; background: var(--gold); margin-bottom: 36px; }
+
+.reveal { opacity: 0; transform: translateY(36px); transition: all 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.reveal.vis { opacity: 1; transform: translateY(0); }
+.rd1 { transition-delay: 0.1s; } .rd2 { transition-delay: 0.2s; }
+.rd3 { transition-delay: 0.3s; } .rd4 { transition-delay: 0.4s; }
+
+/* ===== ABOUT ===== */
+.about { background: var(--black); }
+.about-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-visual { position: relative; aspect-ratio: 3/4; max-height: 520px; }
+.about-frame {
+  position: absolute; inset: 16px; border: 1px solid rgba(201,168,76,0.15);
+  pointer-events: none; transition: all 0.6s ease;
+}
+.about-visual:hover .about-frame { inset: 8px; border-color: rgba(201,168,76,0.35); }
+.about-img {
+  width: 100%; height: 100%; overflow: hidden; position: relative;
+  background: linear-gradient(135deg, var(--black-card) 0%, var(--black-light) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.about-img::after {
+  content: 'TC'; font-family: var(--font-display); font-size: 14rem;
+  font-weight: 300; color: rgba(201,168,76,0.03); position: absolute;
+}
+.about-text p { font-size: 0.95rem; line-height: 1.95; color: var(--gray); font-weight: 300; margin-bottom: 18px; }
+.about-text p strong { color: var(--white); font-weight: 500; }
+.about-stats {
+  display: flex; gap: 36px; margin-top: 40px; padding-top: 36px;
+  border-top: 1px solid rgba(201,168,76,0.08);
+}
+.stat-num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 300; color: var(--gold); line-height: 1; }
+.stat-lbl { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-dark); margin-top: 8px; }
+
+/* ===== SERVICES — ACCORDION ===== */
+.services { background: var(--black-light); }
+.services-inner { max-width: 900px; margin: 0 auto; }
+
+.accordion { margin-bottom: 4px; border: 1px solid rgba(201,168,76,0.06); }
+.accordion-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 28px; background: var(--black-card);
+  transition: all 0.3s; border: none; width: 100%; text-align: left;
+  font-family: var(--font-body); color: var(--white);
+}
+.accordion-head:hover { background: rgba(201,168,76,0.04); }
+.accordion.open .accordion-head { background: rgba(201,168,76,0.06); }
+.accordion-title {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 400;
+  color: var(--white); transition: color 0.3s;
+}
+.accordion.open .accordion-title { color: var(--gold); }
+.accordion-meta { display: flex; align-items: center; gap: 16px; }
+.accordion-count {
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gray-dark);
+}
+.accordion-icon {
+  width: 28px; height: 28px; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.accordion-icon::before, .accordion-icon::after {
+  content: ''; position: absolute; background: var(--gold); transition: transform 0.4s ease;
+}
+.accordion-icon::before { width: 14px; height: 1px; }
+.accordion-icon::after { width: 1px; height: 14px; }
+.accordion.open .accordion-icon::after { transform: rotate(90deg); }
+
+.accordion-body {
+  max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: var(--black-card);
+}
+.accordion.open .accordion-body { max-height: 2000px; }
+.accordion-body-inner { padding: 4px 28px 24px; }
+
+.slist { display: flex; flex-direction: column; }
+.sitem {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 20px;
+  padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: all 0.35s ease;
+}
+.sitem:last-child { border-bottom: none; }
+.sitem:hover { padding-left: 12px; }
+.sname { font-family: var(--font-display); font-size: 1.2rem; font-weight: 400; color: var(--white); transition: color 0.3s; }
+.sitem:hover .sname { color: var(--gold); }
+.sdur { font-size: 0.7rem; color: var(--gray-dark); letter-spacing: 0.08em; }
+.sprice { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--gold); min-width: 60px; text-align: right; }
+
+.snote {
+  margin-top: 16px; padding: 16px 20px; border: 1px solid rgba(201,168,76,0.06);
+  font-size: 0.8rem; color: var(--gray); line-height: 1.6; font-weight: 300;
+}
+.snote strong { color: var(--gold); font-weight: 500; }
+
+/* ===== GALLERY — HORIZONTAL SCROLL ===== */
+.gallery { background: var(--black); overflow: hidden; }
+.gallery-inner { max-width: 1400px; margin: 0 auto; }
+.gscroll-wrap {
+  position: relative;
+  margin: 0 -48px;
+  padding: 0 48px;
+}
+.gscroll {
+  display: flex; gap: 16px; overflow-x: auto;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  padding-bottom: 20px; scrollbar-width: none;
+}
+.gscroll::-webkit-scrollbar { display: none; }
+.gscroll-item {
+  flex: 0 0 320px; height: 400px; scroll-snap-align: start;
+  position: relative; overflow: hidden; background: var(--black-card);
+}
+.gscroll-bg {
+  width: 100%; height: 100%; transition: transform 0.7s ease;
+  background: linear-gradient(135deg, var(--black-card), #1a1a1a);
+  display: flex; align-items: center; justify-content: center;
+}
+.gscroll-bg .ico { font-size: 2.2rem; opacity: 0.08; }
+.gscroll-item:hover .gscroll-bg { transform: scale(1.08); }
+.gscroll-over {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.15) 45%, transparent 70%);
+  display: flex; align-items: flex-end; padding: 24px;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.gscroll-item:hover .gscroll-over { opacity: 1; }
+.gscroll-over span { font-family: var(--font-display); font-size: 1.1rem; color: var(--gold); }
+.gscroll-item:first-child { flex: 0 0 480px; }
+
+.gscroll-hint {
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+  margin-top: 20px; font-size: 0.7rem; color: var(--gray-dark); letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: hintSlide 2s ease-in-out infinite;
+}
+@keyframes hintSlide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+
+.gallery-follow {
+  text-align: center; margin-top: 28px; font-size: 0.8rem; color: var(--gray); font-weight: 300;
+}
+.gallery-follow a { color: var(--gold); text-decoration: none; transition: opacity 0.3s; }
+.gallery-follow a:hover { opacity: 0.7; }
+
+/* ===== REVIEWS ===== */
+.reviews { background: var(--black-light); }
+.reviews-inner { max-width: 1200px; margin: 0 auto; }
+.reviews-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+.reviews-score { display: flex; align-items: center; gap: 16px; }
+.reviews-big { font-family: var(--font-display); font-size: 3.8rem; font-weight: 300; color: var(--gold); line-height: 1; }
+.reviews-stars { color: var(--gold); font-size: 1rem; letter-spacing: 3px; }
+.reviews-count { font-size: 0.75rem; color: var(--gray-dark); margin-top: 4px; }
+
+.reviews-slider { position: relative; overflow: hidden; }
+.reviews-track {
+  display: flex; gap: 24px; transition: transform 0.5s ease;
+}
+.rcard {
+  flex: 0 0 calc(33.333% - 16px); min-width: 280px;
+  background: var(--black-card); padding: 32px; border: 1px solid rgba(255,255,255,0.03);
+  position: relative; transition: all 0.4s ease;
+}
+.rcard::before {
+  content: '\201C'; font-family: var(--font-display); font-size: 3.5rem;
+  color: rgba(201,168,76,0.08); position: absolute; top: 12px; right: 20px; line-height: 1;
+}
+.rcard:hover { border-color: rgba(201,168,76,0.12); transform: translateY(-3px); }
+.rcard-stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 14px; }
+.rcard-text { font-size: 0.88rem; line-height: 1.7; color: var(--gray); font-weight: 300; margin-bottom: 20px; }
+.rcard-service { font-size: 0.65rem; color: var(--gold-dark); letter-spacing: 0.1em; margin-bottom: 12px; text-transform: uppercase; }
+.rcard-author { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+.rcard-date { font-size: 0.65rem; color: var(--gray-dark); margin-top: 4px; }
+
+.reviews-nav { display: flex; gap: 12px; justify-content: center; margin-top: 40px; }
+.reviews-nav button {
+  width: 44px; height: 44px; border: 1px solid rgba(201,168,76,0.15);
+  background: transparent; color: var(--gold); font-size: 1.1rem;
+  transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+}
+.reviews-nav button:hover { background: var(--gold); color: var(--black); }
+
+/* ===== LOCATION ===== */
+.location { background: var(--black); }
+.location-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+}
+.location-map {
+  aspect-ratio: 1; max-height: 480px; overflow: hidden; position: relative;
+  border: 1px solid rgba(201,168,76,0.06); background: var(--black-card);
+}
+.location-map iframe {
+  width: 100%; height: 100%; border: none;
+  filter: grayscale(1) invert(1) contrast(0.85) brightness(0.55) sepia(0.15) hue-rotate(180deg);
+  transition: filter 0.5s;
+}
+.location-map:hover iframe {
+  filter: grayscale(0.4) invert(1) contrast(0.85) brightness(0.65) sepia(0.1) hue-rotate(180deg);
+}
+.loc-info h3 {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 400;
+  color: var(--white); margin-bottom: 20px; margin-top: 32px;
+}
+.loc-info h3:first-of-type { margin-top: 0; }
+.loc-addr { font-size: 0.92rem; color: var(--gray); line-height: 1.8; font-weight: 300; }
+.loc-addr a { color: var(--gold); text-decoration: none; transition: opacity 0.3s; }
+.loc-addr a:hover { opacity: 0.7; }
+.hours { display: flex; flex-direction: column; gap: 10px; }
+.hrow {
+  display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--gray);
+  font-weight: 300; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.025);
+}
+.hrow .d { color: rgba(245,240,232,0.8); font-weight: 400; min-width: 90px; }
+.hrow.today { color: var(--gold); }
+.hrow.today .d { color: var(--gold); font-weight: 500; }
+
+/* ===== CTA ===== */
+.cta-section {
+  background: var(--black-light); padding: 130px 48px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 600px; height: 600px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-big {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 16px; position: relative;
+}
+.cta-big em { font-style: italic; color: var(--gold); }
+.cta-sub { font-size: 0.95rem; color: var(--gray); font-weight: 300; margin-bottom: 48px; position: relative; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--black); padding: 56px 48px 36px;
+  border-top: 1px solid rgba(201,168,76,0.05);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap;
+}
+.footer-logo { font-family: var(--font-display); font-size: 1.1rem; font-weight: 300; letter-spacing: 0.25em; color: var(--gold); }
+.footer-tag { font-size: 0.75rem; color: var(--gray-dark); margin-top: 6px; font-weight: 300; }
+.footer-nav { display: flex; gap: 28px; }
+.footer-nav a {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gray-dark); text-decoration: none; transition: color 0.3s;
+}
+.footer-nav a:hover { color: var(--gold); }
+.footer-social { display: flex; gap: 12px; }
+.footer-social a {
+  width: 38px; height: 38px; border: 1px solid rgba(201,168,76,0.12);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); text-decoration: none; font-size: 0.75rem; transition: all 0.3s;
+}
+.footer-social a:hover { background: var(--gold); color: var(--black); }
+.footer-bottom {
+  max-width: 1200px; margin: 36px auto 0; padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.025);
+  display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--gray-dark);
+}
+
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 900;
+  width: 54px; height: 54px; background: #25D366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: white;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  transition: all 0.3s; opacity: 0; transform: scale(0.5);
+  animation: waIn 0.5s ease 3.5s forwards;
+}
+.wa-float:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+.wa-float .pulse {
+  position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid rgba(37,211,102,0.35); animation: waPulse 2.5s ease-in-out infinite;
+}
+@keyframes waIn { to { opacity: 1; transform: scale(1); } }
+@keyframes waPulse { 0%,100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.18); opacity: 0; } }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  section { padding: 80px 28px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-visual { max-height: 320px; }
+  .location-inner { grid-template-columns: 1fr; gap: 48px; }
+  .rcard { flex: 0 0 calc(50% - 12px); }
+  .gscroll-wrap { margin: 0 -28px; padding: 0 28px; }
+}
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  nav.scrolled { padding: 12px 20px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 56px 20px; }
+  .hero { min-height: 100svh; }
+  .hero-ctas { flex-direction: column; align-items: center; }
+  .btn-gold, .btn-outline { width: 100%; max-width: 280px; justify-content: center; }
+  .sitem { grid-template-columns: 1fr auto; gap: 6px; }
+  .sdur { grid-column: 1; grid-row: 2; }
+  .sprice { grid-row: 1 / 3; align-self: center; }
+  .rcard { flex: 0 0 calc(100% - 0px); min-width: 0; }
+  .reviews-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .about-stats { gap: 20px; }
+  .stat-num { font-size: 2.2rem; }
+  .footer-inner { flex-direction: column; }
+  .footer-bottom { flex-direction: column; gap: 6px; }
+  .cta-btns { flex-direction: column; align-items: center; }
+  .cta-section { padding: 80px 20px; }
+  .location-map { aspect-ratio: 4/3; }
+  .gscroll-wrap { margin: 0 -20px; padding: 0 20px; }
+  .gscroll-item { flex: 0 0 260px; height: 340px; }
+  .gscroll-item:first-child { flex: 0 0 340px; }
+  .accordion-head { padding: 18px 20px; }
+  .accordion-body-inner { padding: 4px 20px 20px; }
+}
+@media (max-width: 480px) {
+  .hero-tc { font-size: 4.5rem; }
+  .hero-badge::before, .hero-badge::after { width: 20px; }
+  .about-stats { flex-wrap: wrap; }
+  .gscroll-item { flex: 0 0 220px; height: 300px; }
+  .gscroll-item:first-child { flex: 0 0 280px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-monogram">TC</div>
+  <div class="loader-text">The Art Studio</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Nav -->
+<nav id="nav">
+  <a href="#" class="nav-logo">TITO CONCEPT</a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#reviews">Reseñas</a></li>
+    <li><a href="#location">Ubicación</a></li>
+  </ul>
+  <a href="https://titoconcepttheartstudio.booksy.com/a" target="_blank" rel="noopener" class="nav-cta">Reservar</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">Nosotros</a>
+  <a href="#services" onclick="closeMobile()">Servicios</a>
+  <a href="#gallery" onclick="closeMobile()">Galería</a>
+  <a href="#reviews" onclick="closeMobile()">Reseñas</a>
+  <a href="#location" onclick="closeMobile()">Ubicación</a>
+  <a href="https://titoconcepttheartstudio.booksy.com/a" target="_blank" rel="noopener" onclick="closeMobile()" style="color:var(--gold)">Reservar Cita</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-vlines"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="hero-content">
+    <div class="hero-badge">Barbería Premium · Murcia</div>
+    <div class="hero-tc" id="heroTC">TC</div>
+    <h1 class="hero-name">TITO CONCEPT — THE ART STUDIO</h1>
+    <p class="hero-slogan">Estilo, precisión y flow en cada corte</p>
+    <div class="hero-ctas">
+      <a href="https://titoconcepttheartstudio.booksy.com/a" target="_blank" rel="noopener" class="btn-gold"><span>Reservar Cita</span></a>
+      <a href="https://wa.me/34602183462?text=Hola%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener" class="btn-outline"><span>WhatsApp</span></a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-bar"></div></div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>BARBER</span><span class="dot">✦</span><span>ESTILO</span><span class="dot">✦</span>
+    <span>PRECISIÓN</span><span class="dot">✦</span><span>FLOW</span><span class="dot">✦</span>
+    <span>ARTE</span><span class="dot">✦</span><span>CONCEPTO</span><span class="dot">✦</span>
+    <span>MURCIA</span><span class="dot">✦</span>
+    <span>BARBER</span><span class="dot">✦</span><span>ESTILO</span><span class="dot">✦</span>
+    <span>PRECISIÓN</span><span class="dot">✦</span><span>FLOW</span><span class="dot">✦</span>
+    <span>ARTE</span><span class="dot">✦</span><span>CONCEPTO</span><span class="dot">✦</span>
+    <span>MURCIA</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-frame"></div>
+      <div class="about-img"></div>
+    </div>
+    <div class="about-text">
+      <div class="section-label reveal">Sobre Nosotros</div>
+      <h2 class="section-title reveal rd1">Donde el corte<br>se convierte en <em style="color:var(--gold);font-style:italic">arte</em></h2>
+      <div class="section-line reveal rd2"></div>
+      <p class="reveal rd2"><strong>TITO CONCEPT</strong> nace de la visión de Titobi: un espacio donde cada corte es una expresión de identidad. No es solo una barbería — es un estudio de arte donde la precisión se encuentra con la creatividad.</p>
+      <p class="reveal rd3">Con una filosofía basada en el <strong>estilo, la imagen y el crecimiento personal</strong>, cada visita es una experiencia pensada para que salgas siendo la mejor versión de ti mismo.</p>
+      <p class="reveal rd3">Ubicados en el corazón de Murcia, nuestro estudio combina la tradición del oficio con las tendencias más actuales.</p>
+      <div class="about-stats reveal rd4">
+        <div><div class="stat-num" data-count="5.0">0</div><div class="stat-lbl">Valoración</div></div>
+        <div><div class="stat-num" data-count="17">0</div><div class="stat-lbl">Reseñas 5★</div></div>
+        <div><div class="stat-num" data-count="1600">0</div><div class="stat-lbl">Seguidores</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services — Accordion -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label reveal">Nuestros Servicios</div>
+    <h2 class="section-title reveal rd1">¿Qué estilo<br>buscas hoy?</h2>
+    <div class="section-line reveal rd2"></div>
+
+    <!-- BARBER -->
+    <div class="accordion open reveal rd2">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <div class="accordion-title">Barber</div>
+        <div class="accordion-meta">
+          <span class="accordion-count">13 servicios</span>
+          <div class="accordion-icon"></div>
+        </div>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <div class="slist">
+            <div class="sitem"><div class="sname">Corte sin Shaver</div><div class="sdur">35 min</div><div class="sprice">12 €</div></div>
+            <div class="sitem"><div class="sname">Corte con Shaver</div><div class="sdur">45 min</div><div class="sprice">15 €</div></div>
+            <div class="sitem"><div class="sname">Corte y Barba</div><div class="sdur">1h</div><div class="sprice">18 €</div></div>
+            <div class="sitem"><div class="sname">Corte Niño</div><div class="sdur">45 min</div><div class="sprice">14 €</div></div>
+            <div class="sitem"><div class="sname">Rapado con Shaver o Navaja</div><div class="sdur">20 min</div><div class="sprice">10 €</div></div>
+            <div class="sitem"><div class="sname">Barba</div><div class="sdur">25 min</div><div class="sprice">10 €</div></div>
+            <div class="sitem"><div class="sname">Cejas</div><div class="sdur">10 min</div><div class="sprice">4 €</div></div>
+            <div class="sitem"><div class="sname">Colores</div><div class="sdur">4h</div><div class="sprice">60 €</div></div>
+            <div class="sitem"><div class="sname">Corte y Diseño</div><div class="sdur">1h</div><div class="sprice">20 €</div></div>
+            <div class="sitem"><div class="sname">Ondulación / Rizado Semipermanente</div><div class="sdur">4h</div><div class="sprice">80 €</div></div>
+            <div class="sitem"><div class="sname">Facial Express Premium</div><div class="sdur">40 min</div><div class="sprice">25 €</div></div>
+            <div class="sitem"><div class="sname">Corte y Cejas</div><div class="sdur">50 min</div><div class="sprice">17 €</div></div>
+            <div class="sitem"><div class="sname">Corte, Barba y Cejas</div><div class="sdur">1h 05 min</div><div class="sprice">22 €</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑAS -->
+    <div class="accordion reveal rd3">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <div class="accordion-title">Pestañas</div>
+        <div class="accordion-meta">
+          <span class="accordion-count">5 servicios</span>
+          <div class="accordion-icon"></div>
+        </div>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <div class="slist">
+            <div class="sitem"><div class="sname">Extensiones de Pestañas Clásicas</div><div class="sdur">1h 15 min</div><div class="sprice">50 €</div></div>
+            <div class="sitem"><div class="sname">Extensiones Volumen 3D</div><div class="sdur">2h</div><div class="sprice">65 €</div></div>
+            <div class="sitem"><div class="sname">Extensiones Volumen Ruso 4D y 5D</div><div class="sdur">2h 15 min</div><div class="sprice">75 €</div></div>
+            <div class="sitem"><div class="sname">Lifting de Pestañas con Color</div><div class="sdur">50 min</div><div class="sprice">45 €</div></div>
+            <div class="sitem"><div class="sname">Lash & Brow Laminación</div><div class="sdur">1h 30 min</div><div class="sprice">95 €</div></div>
+          </div>
+          <div class="snote"><strong>Studio Tatiana</strong> — Servicios profesionales de pestañas. Técnicas de alta precisión.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CEJAS -->
+    <div class="accordion reveal rd4">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <div class="accordion-title">Cejas</div>
+        <div class="accordion-meta">
+          <span class="accordion-count">4 servicios</span>
+          <div class="accordion-icon"></div>
+        </div>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <div class="slist">
+            <div class="sitem"><div class="sname">Diseño de Cejas — Depilación con Hilo sin Color</div><div class="sdur">30 min</div><div class="sprice">20 €</div></div>
+            <div class="sitem"><div class="sname">Diseño de Cejas — Hilo y Henna</div><div class="sdur">50 min</div><div class="sprice">30 €</div></div>
+            <div class="sitem"><div class="sname">Diseño de Cejas Hombre — Depilación con Hilo</div><div class="sdur">20 min</div><div class="sprice">15 €</div></div>
+            <div class="sitem"><div class="sname">Laminado de Cejas y Color</div><div class="sdur">1h</div><div class="sprice">50 €</div></div>
+          </div>
+          <div class="snote"><strong>Studio Tatiana</strong> — Diseño y cuidado profesional de cejas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery — Horizontal Scroll -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-label reveal" style="text-align:center">Portfolio</div>
+    <h2 class="section-title reveal rd1" style="text-align:center;margin-bottom:48px">Nuestro Trabajo</h2>
+    <div class="gscroll-wrap reveal rd2">
+      <div class="gscroll" id="galleryScroll">
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">✂️</span></div><div class="gscroll-over"><span>Fade Premium</span></div></div>
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">💈</span></div><div class="gscroll-over"><span>Texturizado</span></div></div>
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">🪒</span></div><div class="gscroll-over"><span>Barba Esculpida</span></div></div>
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">✂️</span></div><div class="gscroll-over"><span>Low Fade</span></div></div>
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">💈</span></div><div class="gscroll-over"><span>Corte y Diseño</span></div></div>
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">🪒</span></div><div class="gscroll-over"><span>Mid Fade</span></div></div>
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">✂️</span></div><div class="gscroll-over"><span>Rizado</span></div></div>
+        <div class="gscroll-item"><div class="gscroll-bg"><span class="ico">💈</span></div><div class="gscroll-over"><span>Diseño Artístico</span></div></div>
+      </div>
+      <div class="gscroll-hint">Desliza para ver más →</div>
+    </div>
+    <p class="gallery-follow reveal rd3">Mira más trabajos en <a href="https://instagram.com/titoconcept.artstudio" target="_blank" rel="noopener">@titoconcept.artstudio</a></p>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-head">
+      <div>
+        <div class="section-label reveal">Reseñas</div>
+        <h2 class="section-title reveal rd1">Lo que dicen<br>nuestros clientes</h2>
+      </div>
+      <div class="reviews-score reveal rd2">
+        <div class="reviews-big">5.0</div>
+        <div>
+          <div class="reviews-stars">★★★★★</div>
+          <div class="reviews-count">17 reseñas en Booksy — todas 5 estrellas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-slider reveal rd3">
+      <div class="reviews-track" id="reviewsTrack">
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">10/10 mejor pelu de Murcia, le dices algo y te clava el corte exacto.</p>
+          <div class="rcard-service">Corte y barba con cejas</div>
+          <div class="rcard-author">Ismael</div>
+          <div class="rcard-date">18 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">Atención personalizada, excelente ambiente, cortes impecables... TITO CONCEPT es la barbería por excelencia en Murcia.</p>
+          <div class="rcard-service">Corte y cejas</div>
+          <div class="rcard-author">Kevin</div>
+          <div class="rcard-date">15 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">El trato es increíble y la experiencia de 10. Nada que ver con las barberías comunes, si buscas algo más que un simple corte, este es el lugar.</p>
+          <div class="rcard-service">Corte con shaver</div>
+          <div class="rcard-author">Daniel</div>
+          <div class="rcard-date">13 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">Muy buena experiencia, ha entendido perfectamente el corte que quería. Todo muy agradable, sin duda uno de los mejores.</p>
+          <div class="rcard-service">Corte con shaver</div>
+          <div class="rcard-author">Ros</div>
+          <div class="rcard-date">17 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">Para mí cada vez que vengo a su barbería me trata excelente y consigue en mí una versión súper bonita.</p>
+          <div class="rcard-service">Corte y cejas</div>
+          <div class="rcard-author">Rafael Casas</div>
+          <div class="rcard-date">20 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">La experiencia con él siempre es de 10, siempre feliz con su trabajo.</p>
+          <div class="rcard-service">Corte con shaver</div>
+          <div class="rcard-author">INSTANTESBYANA</div>
+          <div class="rcard-date">13 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">La atención siempre es súper buena, el espacio es muy agradable, la música se siente mucha paz.</p>
+          <div class="rcard-service">Extensiones volumen 3D</div>
+          <div class="rcard-author">María José</div>
+          <div class="rcard-date">21 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">Un servicio de 10. Quedamos muy satisfechos.</p>
+          <div class="rcard-service">Corte con shaver</div>
+          <div class="rcard-author">Tania Michelle</div>
+          <div class="rcard-date">20 Mar 2026</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">Excelente servicio. Muy profesional ella y su equipo y son un amor de chicas.</p>
+          <div class="rcard-service">Extensiones volumen 3D</div>
+          <div class="rcard-author">Carolina</div>
+          <div class="rcard-date">17 Mar 2026</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-nav reveal rd4">
+      <button onclick="slideReviews(-1)" aria-label="Anterior">←</button>
+      <button onclick="slideReviews(1)" aria-label="Siguiente">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee 2 -->
+<div class="marquee-wrap">
+  <div class="marquee" style="animation-direction:reverse">
+    <span>RESERVA TU CITA</span><span class="dot">✦</span>
+    <span>AV. VICTORIA</span><span class="dot">✦</span>
+    <span>MURCIA</span><span class="dot">✦</span>
+    <span>THE ART STUDIO</span><span class="dot">✦</span>
+    <span>RESERVA TU CITA</span><span class="dot">✦</span>
+    <span>AV. VICTORIA</span><span class="dot">✦</span>
+    <span>MURCIA</span><span class="dot">✦</span>
+    <span>THE ART STUDIO</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- Location -->
+<section class="location" id="location">
+  <div class="location-inner">
+    <div class="location-map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1573.2!2d-1.1245401!3d37.9918709!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd63821660fa5779%3A0x7cef50311a382884!2sAv.%20Victoria%2C%2013%2C%2030008%20Murcia!5e0!3m2!1ses!2ses!4v1711200000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación de TITO CONCEPT"></iframe>
+    </div>
+    <div class="loc-info">
+      <div class="section-label reveal">Encuéntranos</div>
+      <h2 class="section-title reveal rd1">Visítanos</h2>
+      <div class="section-line reveal rd2"></div>
+
+      <h3 class="reveal rd2">Dirección</h3>
+      <div class="loc-addr reveal rd3">
+        Av. Victoria, 1, Bajo<br>
+        30007, Murcia, España<br><br>
+        <a href="tel:+34602183462">+34 602 18 34 62</a><br>
+        <a href="https://instagram.com/titoconcept.artstudio" target="_blank" rel="noopener">@titoconcept.artstudio</a>
+      </div>
+
+      <h3 class="reveal rd3">Horario</h3>
+      <div class="hours reveal rd4">
+        <div class="hrow" data-day="1"><span class="d">Lunes</span><span>09:00 – 14:00 · 16:00 – 21:00</span></div>
+        <div class="hrow" data-day="2"><span class="d">Martes</span><span>09:00 – 14:00 · 16:00 – 21:00</span></div>
+        <div class="hrow" data-day="3"><span class="d">Miércoles</span><span>09:00 – 14:00 · 16:00 – 21:00</span></div>
+        <div class="hrow" data-day="4"><span class="d">Jueves</span><span>09:00 – 14:00 · 16:00 – 21:00</span></div>
+        <div class="hrow" data-day="5"><span class="d">Viernes</span><span>09:00 – 14:00 · 16:00 – 21:00</span></div>
+        <div class="hrow" data-day="6"><span class="d">Sábado</span><span>09:00 – 14:00 · 16:00 – 21:00</span></div>
+        <div class="hrow" data-day="0"><span class="d">Domingo</span><span>10:00 – 19:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <div class="cta-big">¿Listo para tu<br>próximo <em>look</em>?</div>
+    <p class="cta-sub">Reserva tu cita y vive la experiencia TITO CONCEPT</p>
+    <div class="cta-btns">
+      <a href="https://titoconcepttheartstudio.booksy.com/a" target="_blank" rel="noopener" class="btn-gold"><span>Reservar en Booksy</span></a>
+      <a href="https://wa.me/34602183462?text=Hola%2C%20quiero%20reservar%20una%20cita%20en%20Tito%20Concept" target="_blank" rel="noopener" class="btn-outline"><span>Escribir por WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">TITO CONCEPT</div>
+      <div class="footer-tag">The Art Studio — Murcia</div>
+    </div>
+    <div class="footer-nav">
+      <a href="#about">Nosotros</a>
+      <a href="#services">Servicios</a>
+      <a href="#gallery">Galería</a>
+      <a href="#location">Ubicación</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com/titoconcept.artstudio" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+      <a href="https://wa.me/34602183462" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      <a href="https://titoconcepttheartstudio.booksy.com/a" target="_blank" rel="noopener" aria-label="Booksy">BK</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TITO CONCEPT. Todos los derechos reservados.</span>
+    <span>Av. Victoria, 1 — 30007 Murcia</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/34602183462?text=Hola%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <div class="pulse"></div>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 2600);
+});
+
+// Cursor glow — smooth follow
+const glow = document.getElementById('glow');
+let mx = 0, my = 0, gx = 0, gy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function glowLoop() {
+  gx += (mx - gx) * 0.15; gy += (my - gy) * 0.15;
+  glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
+  requestAnimationFrame(glowLoop);
+})();
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+});
+
+// Hamburger
+const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+hb.addEventListener('click', () => {
+  hb.classList.toggle('active'); mm.classList.toggle('active');
+  document.body.style.overflow = mm.classList.contains('active') ? 'hidden' : '';
+});
+function closeMobile() {
+  hb.classList.remove('active'); mm.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Counter animation
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = parseFloat(el.dataset.count), dec = target % 1 !== 0;
+    const dur = 2200, start = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - start) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+      const v = target * ease;
+      el.textContent = dec ? v.toFixed(1) : target >= 1000 ? Math.floor(v).toLocaleString('es-ES') + '+' : Math.floor(v);
+      if (p < 1) requestAnimationFrame(tick);
+    })(performance.now());
+    cObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num[data-count]').forEach(el => cObs.observe(el));
+
+// Accordion
+function toggleAccordion(head) {
+  const acc = head.parentElement;
+  const wasOpen = acc.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
+  // Open clicked (if it wasn't open)
+  if (!wasOpen) acc.classList.add('open');
+}
+
+// Reviews slider
+let rPos = 0;
+function slideReviews(dir) {
+  const track = document.getElementById('reviewsTrack');
+  const card = track.querySelector('.rcard');
+  const gap = 24;
+  const cardW = card.offsetWidth + gap;
+  const visible = Math.floor(track.parentElement.offsetWidth / cardW);
+  const max = track.children.length - visible;
+  rPos = Math.max(0, Math.min(rPos + dir, max));
+  track.style.transform = `translateX(-${rPos * cardW}px)`;
+}
+
+// Touch drag for reviews
+const reviewsTrack = document.getElementById('reviewsTrack');
+let startX, isDragging = false, startTranslate = 0;
+reviewsTrack.addEventListener('touchstart', e => {
+  startX = e.touches[0].clientX; isDragging = true;
+  const transform = getComputedStyle(reviewsTrack).transform;
+  startTranslate = transform !== 'none' ? parseInt(new DOMMatrix(transform).m41) : 0;
+  reviewsTrack.style.transition = 'none';
+}, { passive: true });
+reviewsTrack.addEventListener('touchmove', e => {
+  if (!isDragging) return;
+  reviewsTrack.style.transform = `translateX(${startTranslate + e.touches[0].clientX - startX}px)`;
+}, { passive: true });
+reviewsTrack.addEventListener('touchend', e => {
+  if (!isDragging) return; isDragging = false;
+  reviewsTrack.style.transition = 'transform 0.5s ease';
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 50) slideReviews(dx < 0 ? 1 : -1);
+  else reviewsTrack.style.transform = `translateX(${startTranslate}px)`;
+});
+
+// Highlight today
+const today = new Date().getDay();
+document.querySelectorAll('.hrow').forEach(r => {
+  if (parseInt(r.dataset.day) === today) r.classList.add('today');
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// Hero parallax
+const heroTC = document.getElementById('heroTC');
+window.addEventListener('scroll', () => {
+  if (scrollY < innerHeight) {
+    heroTC.style.transform = `translateY(${scrollY * 0.18}px)`;
+    heroTC.style.opacity = 1 - (scrollY / innerHeight) * 0.75;
+  }
+});
+
+// Gallery horizontal scroll with mouse drag
+const gscroll = document.getElementById('galleryScroll');
+let gDrag = false, gStartX, gScrollLeft;
+gscroll.addEventListener('mousedown', e => {
+  gDrag = true; gStartX = e.pageX - gscroll.offsetLeft; gScrollLeft = gscroll.scrollLeft;
+  gscroll.style.cursor = 'grabbing';
+});
+document.addEventListener('mousemove', e => {
+  if (!gDrag) return; e.preventDefault();
+  const x = e.pageX - gscroll.offsetLeft;
+  gscroll.scrollLeft = gScrollLeft - (x - gStartX) * 1.5;
+});
+document.addEventListener('mouseup', () => { gDrag = false; gscroll.style.cursor = ''; });
+</script>
+</body>
+</html>
